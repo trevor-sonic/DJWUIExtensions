@@ -8,7 +8,7 @@
 #if canImport(UIKit)
 import UIKit
 
-public enum Model : String {
+public enum DJWDeviceModel : String {
     case simulator   = "simulator/sandbox",
     iPod1            = "iPod 1",
     iPod2            = "iPod 2",
@@ -52,7 +52,7 @@ public enum Model : String {
 
 #if !os(watchOS)
 public extension UIDevice {
-    var type: Model {
+    var type: DJWDeviceModel {
         var systemInfo = utsname()
         uname(&systemInfo)
         let modelCode = withUnsafePointer(to: &systemInfo.machine) {
@@ -61,7 +61,7 @@ public extension UIDevice {
                 
             }
         }
-        let modelMap : [ String : Model ] = [
+        let modelMap : [ String : DJWDeviceModel ] = [
             "i386"       : .simulator,
             "x86_64"     : .simulator,
             "iPod1,1"    : .iPod1,
@@ -130,7 +130,7 @@ public extension UIDevice {
         if let model = modelMap[String.init(validatingUTF8: modelCode!)!] {
             return model
         }
-        return Model.unrecognized
+        return DJWDeviceModel.unrecognized
     }
 }
 #endif
